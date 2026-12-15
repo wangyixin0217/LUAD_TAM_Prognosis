@@ -1,0 +1,28 @@
+# Large raw / intermediate data (not redistributed)
+GSE*/
+GSE*_*.gz
+TCGA-LUAD*
+validation_cohorts/
+discovery/
+pancancer/
+xena_pancan/
+oncoPredict_TrainingData/
+nichenet_data/
+cellchat/
+results/
+docking/
+robustness/
+
+# R objects / caches
+*.rds
+*.RDS
+*.RData
+*.Rhistory
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# misc
+.DS_Store
+Thumbs.db
