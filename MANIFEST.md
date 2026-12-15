@@ -39,7 +39,6 @@ reported in the Methods/Results text.
 | `27_lasso_figure.R` | main | **Fig 2**: cross-validation curve, coefficient paths, coefficient bar |
 | `33_table1_cohorts.R` | main | **Table 1**: cohort characteristics |
 | `32_bootstrap.R` | supp | **Fig S7**: bootstrap internal validation of the seven-program signature (optimism correction) |
-| `34_gene_level_lasso.R`, `35_gene_level_bootstrap.R` | support | Gene-level LASSO and bootstrap optimism correction (compared with program-level modelling; Methods 2.3) |
 | `22_km_curves.R` | main | **Fig 3** (four-cohort Kaplan–Meier) and **Fig S1** (combined KM) |
 | `23_cox_analysis.R` | main | **Fig 4A** model data; **Table 2**; **Tables S2** (univariate Cox) and **S3** (multivariable Cox) |
 | `28_forest_plots.R` | main | **Fig 4A**: multivariable forest plot; **Fig S2**: per-cohort HR forest |
@@ -100,5 +99,5 @@ reported in the Methods/Results text.
 
 A number of exploratory analyses were performed during the study but are not reported in the final manuscript
 (e.g., a CTSL/druggability screen, scTenifoldKnk virtual knockouts, early HIF1A-knockout attempts, GSE131907
-trajectory analysis, CAF/ECM niche exploration, and alternative visualizations). Those scripts are not part of this
+trajectory analysis, CAF/ECM niche exploration, a gene-level LASSO comparison, and alternative visualizations). Those scripts are not part of this
 repository; only the scripts that generate the results, figures and tables in the article are included.
