@@ -19,6 +19,7 @@ figures/tables.
 
 ```
 R/                 analysis scripts (run in the order given in MANIFEST.md)
+figures/           final multi-panel figure assembly (Python + PyMuPDF); see figures/README.md
 MANIFEST.md        script → figure/table map and run order
 DATA.md            public data sources and expected local directory layout
 sessionInfo.txt    R version and package versions used
@@ -43,6 +44,10 @@ Notes:
 - A few scripts were originally run on a server because of memory requirements (e.g., `10_build_discovery_seurat.R`,
   `42_nmf_robustness_across_k.R`, `62_cellchat_prep.R`, `63_cellchat_communication.R`); they use the same
   `base <- "."` convention and expect the corresponding raw files under the project root.
+- The R scripts write panel-level vector PDFs to `results/figures/`. The 31 submission figures
+  (Figure 1–9 and Figure S1–S20, including S3b and S9b) are assembled from these panels by
+  `python figures/build_final_figures.py` (180-mm text width, Arial Bold 8 pt panel labels, 3-mm row gaps).
+  See `figures/README.md` for details and requirements (Python 3 + PyMuPDF + numpy).
 - Because the risk score is standardized with the TCGA training mean/sd, the same coefficients and scale are used in
   all validation cohorts; no per-cohort refitting is performed.
 - The study is a secondary analysis of publicly available, de-identified data; no new data were generated.

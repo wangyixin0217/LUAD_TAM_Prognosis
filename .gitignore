@@ -10,6 +10,8 @@ oncoPredict_TrainingData/
 nichenet_data/
 cellchat/
 results/
+figures/final/
+figures/fixed/
 docking/
 robustness/
 

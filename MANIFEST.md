@@ -7,6 +7,10 @@ Outputs are written to `results/rds/`, `results/tables/`, `results/figures/` unl
 Tier: **main** = main figures/tables; **supp** = supplementary figures/tables; **support** = sensitivity analyses
 reported in the Methods/Results text.
 
+`theme_tam.R` is the shared ggplot2 theme sourced by the figure scripts (no standalone output).
+The R scripts below write **panel-level** PDFs to `results/figures/`; the 31 final multi-panel figures are
+assembled by `python figures/build_final_figures.py` (see `figures/README.md`).
+
 ## 0. Data assembly
 
 | Script | Tier | Purpose / outputs |
