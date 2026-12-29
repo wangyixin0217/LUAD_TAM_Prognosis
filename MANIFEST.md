@@ -8,8 +8,10 @@ Tier: **main** = main figures/tables; **supp** = supplementary figures/tables; *
 reported in the Methods/Results text.
 
 `theme_tam.R` is the shared ggplot2 theme sourced by the figure scripts (no standalone output).
-The R scripts below write **panel-level** PDFs to `results/figures/`; the 31 final multi-panel figures are
-assembled by `python figures/build_final_figures.py` (see `figures/README.md`).
+The R scripts below write **panel-level** PDFs to `results/figures/`. Twenty-nine of the 32 submission figures
+are assembled by `python figures/build_final_figures.py` (see `figures/README.md`). Figure 5
+(`119_figure5_viper.R`), Figure S3b (`116_locked_icb_figure.R`) and Figure S21 (`118_full_p8_ko_figure.R`) are
+written directly by R scripts as final PDF/PNG files in `results/figures/` and are not part of the Python assembly.
 
 ## 0. Data assembly
 
@@ -53,8 +55,9 @@ assembled by `python figures/build_final_figures.py` (see `figures/README.md`).
 
 | Script | Tier | Figure/Table |
 |---|---|---|
-| `49_scissor.R`, `49b_redraw_scissor.R` | main | **Fig 5A**: Scissor enrichment of poor-prognosis macrophages (program OR) |
-| `50_viper.R`, `50b_redraw_viper.R` | main | **Fig 5B**: VIPER-inferred TF activity in P8-high macrophages |
+| `50_viper.R` | support | DoRothEA A/B regulons + VIPER: P8-high vs non-P8 TF activity → `results/tables/viper_p8_tf_activity.csv` (input for Fig 5); also draws an exploratory top/bottom-20 panel |
+| `50b_redraw_viper.R` | support | Redraw the exploratory top/bottom-20 VIPER bar plot from the saved table (not used in final Fig 5) |
+| `119_figure5_viper.R` | main | **Fig 5**: single-panel VIPER activity difference for selected regulators in P8-high vs non-P8 macrophages; writes `results/figures/Figure5.pdf/.png` directly |
 | `64_regulon_enrichment.R` | supp | **Fig S10** + **Table S11**: DoRothEA regulon enrichment |
 | `82_motif_validate_regulons.R`, `83_rescore_motif_regulons.R` | support | cisTarget motif validation of candidate regulons (HIF1A 66-target regulon; rescorings) |
 | `69_regulon_ligand_check.R` | support | SPP1 = AP-1 (JUN) target; CXCL8/IL1B = NF-κB targets |
@@ -62,10 +65,11 @@ assembled by `python figures/build_final_figures.py` (see `figures/README.md`).
 | `95_cellchat_nfkb_incoming.R` | support | Immune-only CellChat: source of NF-κB-activating ligands |
 | `96_gse131907_tlung_foundation.R`, `97_gse131907_macrophage_subcluster.R`, `99_gse131907_cellchat_ccl2.R` | support | Independent full-TME reanalysis (GSE131907): macrophage subclustering and CellChat ligand source |
 | `104_nichenet_p8_driver_ligand.R` | support | NicheNet ligand–target modelling of P8 driver ligands |
-| `92_hif1a_ko_gse131364_counts.R`, `93_hif1a_ko_gse131364_deseq2.R` | support | GSE131364 mouse Hif1a-knockout BMDM reanalysis (counts assembly + DESeq2) |
+| `92_hif1a_ko_gse131364_counts.R`, `93_hif1a_ko_gse131364_deseq2.R` | support | GSE131364 mouse Hif1a-knockout BMDM reanalysis (counts assembly + DESeq2; full DE tables are input to `107`, `109`, `110`, `117`, `118`) |
 | `107_hif1a_ko_figure.R` | supp | **Fig S13**: HIF1A-knockout DESeq2 heatmap |
 | `109_hif1a_ko_module_direction.R` | supp | **Fig S15**: HIF1A-knockout module-level direction |
 | `110_hif1a_ko_tf_target_direction.R` | supp | **Fig S16**: HIF1A-knockout TF-target direction |
+| `117_full_p8_ko_analysis.R`, `118_full_p8_ko_figure.R` | supp | **Fig S21**: full P8 top-50 ortholog analysis in GSE131364 Hif1a-knockout BMDMs (48 mapped orthologs; exploratory cross-species sensitivity analysis); `117` writes mapping/statistics/FGSEA tables, `118` writes the figure directly |
 | `105_table_s13_program_vs_immune_content.R` | supp | **Table S13**: program score vs immune-content correlation |
 | `106_risk_cold_decomposition.R` | supp | **Table S14**: decomposition of the risk score into adverse/protective components |
 | `108_risk_cold_decomposition_figure.R` | supp | **Fig S14**: immune-cold decomposition |
@@ -82,9 +86,12 @@ assembled by `python figures/build_final_figures.py` (see `figures/README.md`).
 | `51_macrophage_subtype_bulk.R`, `51b_redraw_subtype.R` | supp | **Fig S6** (subtype key box plots), **Fig S18B** (subtype heatmap), **Table S7** |
 | `36_nomogram.R`, `nomogram_ggplot2.R`, `redraw_3panels.R` | main | **Fig 7A** nomogram, **Fig 7B** time-dependent ROC and calibration, **Fig S19** DCA, **Table S10** |
 | `44_drug_sensitivity.R`, `44b_redraw_drug_figure.R` | main | **Fig 8A**: oncoPredict drug sensitivity; **Table S6** |
-| `31_icb_response.R` | supp | **Fig S3A**: ICB response in the discovery cohort |
-| `39_icb_external.R` | supp | **Fig S3B–C**: external ICB cohorts (GSE135222, GSE91061) |
-| `60_icb_reduced_signature.R` | support | Reduced adverse-axis-only (P8/P9/P4) ICB sensitivity analysis |
+| `31_icb_response.R` | supp | **Fig S3A**: discovery-cohort ICB response using the original patient-level NMF program-usage score (cohort-internal sensitivity; the primary locked-signature analysis is `114`–`116`) |
+| `39_icb_external.R` | support | Cohort-internal (re-standardized) sensitivity analysis of the external ICB cohorts (GSE135222, GSE91061); the primary locked-signature analysis is `114`–`116` |
+| `114_locked_icb_bulk.R` | supp | Locked TCGA-scaled signature in GSE135222 (PFS) and GSE91061 (response): fixed and cohort-internal score tables → `results/rds/icb_locked_bulk_scores.rds` |
+| `115_locked_icb_gse243013.R` | supp | Patient-level pseudo-bulk adaptation of the locked signature in GSE243013 (61 patients; sensitivity excluding 3 patients without confirmed anti-PD-1) |
+| `116_locked_icb_figure.R` | supp | **Fig S3b**: locked-signature ICB reanalysis across GSE135222, GSE91061 and GSE243013; writes `results/figures/FigureS3b.pdf/.png` directly |
+| `60_icb_reduced_signature.R` | support | Reduced adverse-axis-only (P8/P9/P4) ICB sensitivity analysis using cohort-internal scores |
 | `70_spp1_program_response.R` | supp | **Fig S20B**: SPP1 / P1 program in ICB non-responders vs responders |
 | `37_ml_combination.R`, `37b_redraw_ml.R`, `59_xgboost_ml.R` | supp | **Fig S20A**: LASSO-Cox vs random survival forest vs XGBoost |
 | `62_cellchat_prep.R`, `63_cellchat_communication.R`, `65_axis_diff.R`, `68_axis_barplot_final.R` | main | **Fig 8B**: differential macrophage–T cell communication axes; **Table S12** (axis probabilities) |

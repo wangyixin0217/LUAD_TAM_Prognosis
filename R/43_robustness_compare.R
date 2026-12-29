@@ -186,12 +186,17 @@ scale_scores <- function(df, mu, sd) {
 risk_of <- function(score_df, coefs, mu, sd) {
   xx <- scale_scores(score_df, mu, sd)
   cmn <- intersect(names(coefs), colnames(xx))
-  as.numeric(xx[, cmn, drop = FALSE] %*% coefs[cmn])
+  risk <- as.numeric(xx[, cmn, drop = FALSE] %*% coefs[cmn])
+  names(risk) <- rownames(xx)
+  risk
 }
 eval_cohort <- function(name, score_df, surv_df, coefs, mu, sd) {
   risk <- risk_of(score_df, coefs, mu, sd)
-  ok <- !is.na(risk) & !is.na(surv_df$time) & !is.na(surv_df$event)
-  risk <- risk[ok]; s <- surv_df[ok, , drop = FALSE]
+  # Align by sample ID: avoid positional recycling when score_df has more samples than surv_df.
+  common <- intersect(names(risk), rownames(surv_df))
+  risk <- risk[common]; s <- surv_df[common, , drop = FALSE]
+  ok <- !is.na(risk) & !is.na(s$time) & !is.na(s$event)
+  risk <- risk[ok]; s <- s[ok, , drop = FALSE]
   n <- length(risk); ev <- sum(s$event == 1)
   if (n < 3) return(data.frame(cohort = name, N = n, events = ev,
                                Cindex = NA, HR_cont = NA, P_cont = NA,

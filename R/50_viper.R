@@ -4,8 +4,8 @@
 #   口径说明：真 SCENIC 需 Python + cisTarget 基序库（从头推断 regulon，重）。
 #            本脚本用 DoRothEA 预注释 regulon（TF→靶基因，A-E 置信度）+ VIPER
 #            算「每个巨噬的 TF 活性」，等价于 SCENIC 的活性输出、但省去从头建模。
-#   问题：哪些 TF 驱动 P8 程序？（已由脚本 49 Scissor 证明 P8=最强不良预后程序，
-#         故 P8 主控 TF ≈ 不良预后巨噬的主控 TF）
+#   问题：哪些 TF 驱动 P8 程序？（P8 是签名中正向系数最大的程序；
+#         其主控 TF 是候选上游调控因子）
 #   预期（若缺氧+NF-κB 故事成立）：HIF1A/ARNT/NFKB1/RELA 应排前列。
 # 输入：GSE243013_LUAD_TAM_seurat.rds（巨噬 scRNA）+ nmf_k10.rds（H 矩阵）
 # 输出：tables/viper_p8_tf_activity.csv + figures/viper_p8_tf_barplot.png
@@ -122,7 +122,7 @@ if (length(p8_idx) != 1) p8_idx <- grep("8", prog_names)[1]
 if (length(p8_idx) != 1) stop("找不到 Program_8，程序名:", paste(prog_names, collapse = ", "))
 p8_name <- prog_names[p8_idx]
 
-# H 无细胞名 → 位置对齐（同脚本 49）
+# H 无细胞名 → 位置对齐
 if (ncol(H) == ncol(seu)) {
   prog_of_cell <- prog_names[apply(H, 2, which.max)]
   names(prog_of_cell) <- colnames(seu)

@@ -1,6 +1,6 @@
 # ============================================================
 # 51_macrophage_subtype_bulk.R
-# 目的：把 Scissor 找到的巨噬亚型→预后方向（MKI67/VCAN/S100A10/MMP9=坏、
+# 目的：把单细胞层面的巨噬亚型→预后方向（MKI67/VCAN/S100A10/MMP9=坏、
 #       FOLR2=好）搬到 bulk 层独立验证。不用反卷积（参考只有巨噬会误用），
 #       改用「亚型 marker 打分」：从 scRNA 提各亚型 marker 基因 → 4 bulk 队列打分
 #       → High vs Low 风险比较。
@@ -154,12 +154,6 @@ for (g in names(bulk)) {
 res <- do.call(rbind, rows)
 res$padj <- p.adjust(res$P, "BH")
 
-# 标注 Scissor 方向（脚本 49：OR>1=坏预后，OR<1=好预后），按后缀匹配
-poor_keys <- c("MKI67", "VCAN", "S100A10", "MMP9", "ISG15", "FCGR3A", "CXCL2")
-good_keys <- c("FOLR2", "MARCO", "DNAJB1", "CXCL10")
-res$scissor <- ifelse(grepl(paste(poor_keys, collapse = "|"), res$subtype), "poor",
-               ifelse(grepl(paste(good_keys, collapse = "|"), res$subtype), "good", ""))
-
 cat("\n===== 巨噬亚型打分：High vs Low（diff>0 = High 风险更高）=====\n")
 print(res, row.names = FALSE)
 write.csv(res, file.path(tab_dir, "macrophage_subtype_by_risk.csv"), row.names = FALSE)
@@ -225,4 +219,4 @@ ggsave(file.path(fig_dir, "macrophage_subtype_key_boxplot.pdf"), p2, width = 120
 cat("\n已保存 tables/macrophage_subtype_markers.csv + macrophage_subtype_by_risk.csv\n")
 cat("      figures/macrophage_subtype_heatmap.png + macrophage_subtype_key_boxplot.png\n")
 cat("说明：若 MKI67/VCAN/S100A10/MMP9 的 diff>0（High 更高）且 FOLR2 的 diff<0（Low 更高），\n")
-cat("     即 bulk 层独立验证 Scissor 的「坏亚型=不良、好亚型=良好」结论。方向如实读，勿预设。\n")
+cat("     即 bulk 层独立验证「坏亚型=不良、好亚型=良好」的方向。方向如实读，勿预设。\n")

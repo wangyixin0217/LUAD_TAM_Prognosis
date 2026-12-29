@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-"""build_final_figures.py — compose the 31 submission figures (Figure 1–9, S1–S20, incl. S3b/S9b).
+"""build_final_figures.py — compose the 29 submission figures assembled from panel PDFs
+(Figures 1–4 and 6–9; Figures S1–S20; Figure S9b).
+
+Three further submission figures are written directly by R scripts and are intentionally
+not part of this assembly:
+  Figure 5   -> R/119_figure5_viper.R  (results/figures/Figure5.pdf)
+  Figure S3b -> R/116_locked_icb_figure.R (results/figures/FigureS3b.pdf)
+  Figure S21 -> R/118_full_p8_ko_figure.R (results/figures/FigureS21.pdf)
 
 Inputs
   Panel PDFs written by the R scripts into `<repo>/results/figures/`. If a font-embedded copy
@@ -64,8 +71,6 @@ SPEC = {
  "Figure4": [[(P("forest_multivariate.pdf"), "A", 168)],
              [(P("meta_forest.pdf"), "B", 168)],
              [(P("cindex_incremental.pdf"), "C", 145)]],
- "Figure5": [[(P("scissor_enrichment.pdf"), "A", 180)],
-             [(P("viper_p8_tf_barplot.pdf"), "B", 96)]],
  "Figure6": [[(P("checkpoint_hla_boxplot.pdf"), "A", 88.5), (P("immune_scores_boxplot.pdf"), "B", 88.5)],
              [(P("metabolism_boxplot.pdf"), "C", 180)]],
  "Figure7": [[(P("nomogram.pdf"), "A", 148)],
@@ -77,7 +82,6 @@ SPEC = {
  "FigureS1":  one(P("KM_combined.pdf")),
  "FigureS2":  one(P("forest_validation.pdf")),
  "FigureS3":  [[(P("icb_response_boxplot.pdf"), "A", 180)]],
- "FigureS3b": [[(P("icb_pfs_km_gse135222.pdf"), "B", 88.5), (P("icb_response_gse91061.pdf"), "C", 88.5)]],
  "FigureS4":  [[(P("egfr_km.pdf"), "A", 88.5), (P("smoking_km.pdf"), "B", 88.5)],
                [(P("tmb_km.pdf"), "C", 88.5)]],
  "FigureS5":  one(P("program_enrichment_dotplot.pdf")),

@@ -10,16 +10,17 @@ Code accompanying the manuscript:
 
 This repository contains the R scripts used to reproduce the analyses reported in the article: the single-cell
 TAM atlas (GSE243013), NMF-derived functional programs, the seven-program LASSO-Cox signature, validation and
-meta-analysis in three external cohorts, mechanistic analyses (Scissor, VIPER/DoRothEA, cisTarget motif validation,
-HIF1A-knockout reanalysis, CellChat, NicheNet), the high-risk phenotype and clinical translation (nomogram,
-drug-sensitivity prediction, ICB cohorts, model comparison), the pan-cancer analysis, and the supplementary
-figures/tables.
+meta-analysis in three external cohorts, mechanistic analyses (VIPER/DoRothEA, cisTarget motif validation,
+HIF1A-knockout reanalysis including the full P8 top-50 ortholog sensitivity analysis, CellChat, NicheNet), the
+high-risk phenotype and clinical translation (nomogram, drug-sensitivity prediction, locked-signature ICB
+reanalysis, model comparison), the pan-cancer analysis, and the supplementary figures/tables.
 
 ## Repository layout
 
 ```
 R/                 analysis scripts (run in the order given in MANIFEST.md)
-figures/           final multi-panel figure assembly (Python + PyMuPDF); see figures/README.md
+figures/           final multi-panel figure assembly (Python + PyMuPDF) for 29 figures; three figures are
+                   written directly by R scripts; see figures/README.md
 MANIFEST.md        script → figure/table map and run order
 DATA.md            public data sources and expected local directory layout
 sessionInfo.txt    R version and package versions used
@@ -29,27 +30,40 @@ LICENSE            MIT licence (code)
 ## How to run
 
 1. Install **R 4.4.3** and the packages listed in `sessionInfo.txt` (Bioconductor packages are installed with
-   `BiocManager::install()`; `Scissor` and `CellChat` were installed from GitHub as described in their repositories).
+   `BiocManager::install()`; `CellChat` was installed from GitHub as described in its repository).
 2. Download the public datasets listed in `DATA.md` and place them under the project root as described there.
    Raw data are **not** redistributed here.
 3. Set the working directory to the repository root. Every script sets `base <- "."` (the project root) and builds
-   all paths with `file.path()`; shared plotting style is loaded with `source(file.path("R", "theme_tam.R"))`.
+   all paths with `file.path()`; the shared plotting theme is in `R/theme_tam.R` (sourced by scripts that use it).
 4. Run the scripts in the order listed in `MANIFEST.md`. Early scripts write objects to `results/rds/`,
    `results/tables/`, `results/figures/` (and `validation_cohorts/`, `discovery/`, `cellchat/`); later scripts read
-   those objects. Scripts with a `b` suffix (`41b_`, `44b_`, `49b_`, `50b_`, `51b_`, `37b_`, `redraw_3panels.R`,
+   those objects. Scripts with a `b` suffix (`41b_`, `44b_`, `50b_`, `51b_`, `37b_`, `redraw_3panels.R`,
    `nomogram_ggplot2.R`) are lightweight figure-redraw scripts that read saved results and do not repeat the
-   heavy computations.
+   heavy computations. Scripts 114–116 (locked-signature ICB analysis and Figure S3b), 117–118 (full P8
+   top-50 ortholog analysis and Figure S21) and 119 (Figure 5) produce the final figures/tables described in
+   `MANIFEST.md`.
 
 Notes:
 - A few scripts were originally run on a server because of memory requirements (e.g., `10_build_discovery_seurat.R`,
   `42_nmf_robustness_across_k.R`, `62_cellchat_prep.R`, `63_cellchat_communication.R`); they use the same
   `base <- "."` convention and expect the corresponding raw files under the project root.
-- The R scripts write panel-level vector PDFs to `results/figures/`. The 31 submission figures
-  (Figure 1–9 and Figure S1–S20, including S3b and S9b) are assembled from these panels by
-  `python figures/build_final_figures.py` (180-mm text width, Arial Bold 8 pt panel labels, 3-mm row gaps).
+- The R scripts write panel-level vector PDFs to `results/figures/`. The 32 submission figures comprise
+  Figures 1–9, Figures S1–S21, and the additional panels S3b and S9b. Twenty-nine are assembled from panel PDFs by
+  `python figures/build_final_figures.py` (180-mm text width, Arial Bold 8 pt panel labels, 3-mm row gaps);
+  Figure 5 (`R/119_figure5_viper.R`), Figure S3b (`R/116_locked_icb_figure.R`) and Figure S21
+  (`R/118_full_p8_ko_figure.R`) are written directly by R scripts and are not part of the Python assembly.
   See `figures/README.md` for details and requirements (Python 3 + PyMuPDF + numpy).
 - Because the risk score is standardized with the TCGA training mean/sd, the same coefficients and scale are used in
   all validation cohorts; no per-cohort refitting is performed.
+- The locked-signature ICB reanalysis (`R/114`–`R/116`; Figure S3b) applies the TCGA-trained means/SDs and LASSO
+  coefficients, without cohort re-standardization, to GSE135222 and GSE91061, and to a patient-level pseudo-bulk
+  adaptation of GSE243013. Cohort-internal scores and the original patient-level NMF usage score are retained as
+  sensitivity analyses (`R/31`, `R/39`, `R/60`); final Figure S3b is generated by `R/116`. The locked signature
+  did not show a significant association with ICB benefit in these cohorts.
+- The full P8 top-50 ortholog analysis (`R/117`–`R/118`; Figure S21) is an exploratory cross-species sensitivity
+  analysis in mouse Hif1a-knockout bone-marrow-derived macrophages (GSE131364): 48 of the 50 P8 top-50 genes
+  mapped to mouse orthologs and were tested, and all ten programs were analysed for context. It is not a direct
+  P8 perturbation or evidence of a global P8 collapse.
 - The study is a secondary analysis of publicly available, de-identified data; no new data were generated.
 
 ## Data availability
