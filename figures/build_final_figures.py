@@ -12,7 +12,7 @@ Inputs
   Panel PDFs written by the R scripts into `<repo>/results/figures/`. If a font-embedded copy
   exists in `<repo>/figures/fixed/` (optional), it is preferred.
 Outputs
-  `<repo>/figures/final/<Figure>.pdf` (180-mm-wide vector PDFs, Cancers/MDPI text width) and
+  `<repo>/figures/final/<Figure>.pdf` (180-mm-wide vector PDFs, manuscript text width) and
   `build_report.json` (panel widths/heights and effective minimum font sizes), plus PNG previews.
 
 Usage

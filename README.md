@@ -6,7 +6,7 @@ Code accompanying the manuscript:
 
 > **Multi-program imbalance of tumor-associated macrophages characterizes a hypoxia–NF-κB–glycolysis axis and prognostic signature in lung adenocarcinoma**
 > Yi-Xin Wang, Yan-Xia Li, Liang Wang
-> *Cancers* (MDPI), 2026 (submitted)
+> *Translational Lung Cancer Research*, 2026
 
 This repository contains the R scripts used to reproduce the analyses reported in the article: the single-cell
 TAM atlas (GSE243013), NMF-derived functional programs, the seven-program LASSO-Cox signature, validation and
@@ -14,6 +14,8 @@ meta-analysis in three external cohorts, mechanistic analyses (VIPER/DoRothEA, c
 HIF1A-knockout reanalysis including the full P8 top-50 ortholog sensitivity analysis, CellChat, NicheNet), the
 high-risk phenotype and clinical translation (nomogram, drug-sensitivity prediction, locked-signature ICB
 reanalysis, model comparison), the pan-cancer analysis, and the supplementary figures/tables.
+The complete 117-transcription-factor VIPER ranking is reported in Table S18 of the manuscript's
+Supplementary Appendix; `R/50_viper.R` writes its source table (`results/tables/viper_p8_tf_activity.csv`).
 
 ## Repository layout
 
@@ -69,8 +71,8 @@ Notes:
 ## Data availability
 
 All datasets analysed are publicly available (GEO, TCGA/GDC, UCSC Xena PanCanAtlas, cBioPortal, OSF, Zenodo;
-see `DATA.md` for accessions). Processed intermediate objects (RDS/CSV) are available from the corresponding author
-upon reasonable request.
+see `DATA.md` for accessions). Derived summary tables are provided in the Supplementary Appendix of the manuscript;
+additional processed intermediate objects (RDS/CSV) are available from the corresponding author upon reasonable request.
 
 ## Reproducibility notes
 
@@ -82,9 +84,8 @@ upon reasonable request.
 
 ## Licence and citation
 
-Code is released under the MIT Licence (see `LICENSE`). The article and its figures are published under the
-journal's licence (CC BY 4.0). If you use this code, please cite the article (citation will be updated upon
-publication).
+Code is released under the MIT Licence (see `LICENSE`). The manuscript and its figures are not included in this
+repository; if you use this code, please cite the article (citation will be updated upon publication).
 
 ## Contact
 

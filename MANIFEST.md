@@ -55,7 +55,7 @@ written directly by R scripts as final PDF/PNG files in `results/figures/` and a
 
 | Script | Tier | Figure/Table |
 |---|---|---|
-| `50_viper.R` | support | DoRothEA A/B regulons + VIPER: P8-high vs non-P8 TF activity → `results/tables/viper_p8_tf_activity.csv` (input for Fig 5); also draws an exploratory top/bottom-20 panel |
+| `50_viper.R` | support | DoRothEA A/B regulons + VIPER: P8-high vs non-P8 TF activity → `results/tables/viper_p8_tf_activity.csv` (source data for **Table S18**, the complete 117-TF ranking, and input for Fig 5); also draws an exploratory top/bottom-20 panel |
 | `50b_redraw_viper.R` | support | Redraw the exploratory top/bottom-20 VIPER bar plot from the saved table (not used in final Fig 5) |
 | `119_figure5_viper.R` | main | **Fig 5**: single-panel VIPER activity difference for selected regulators in P8-high vs non-P8 macrophages; writes `results/figures/Figure5.pdf/.png` directly |
 | `64_regulon_enrichment.R` | supp | **Fig S10** + **Table S11**: DoRothEA regulon enrichment |

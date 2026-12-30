@@ -5,9 +5,9 @@
 # 规范（2026-11-29 矢量 PDF 版定）：
 #   - 无衬线字体（theme_classic 默认，不用 serif）
 #   - base_size = 10 → axis.text=9 / axis.title=10 / legend.text=8 / legend.title=9
-#     （满足 MDPI 最终字号 8–9pt 建议；矢量 PDF 下源图尺寸=最终面板尺寸，字号 1:1 不缩放）
+#     （满足最终稿字号 8–9pt 建议；矢量 PDF 下源图尺寸=最终面板尺寸，字号 1:1 不缩放）
 #   - 白底、无网格线、黑色轴线
-#   - 源图 PDF 尺寸：半栏 90mm / 双栏 180mm（直接对接 MDPI 栏宽）
+#   - 源图 PDF 尺寸：半栏 90mm / 双栏 180mm（直接对接最终稿栏宽）
 
 theme_tam <- function(base_size = 10) {
   theme_classic(base_size = base_size) +

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""compose_lib.py — multi-panel figure layout engine (Cancers/MDPI 180-mm text width).
+"""compose_lib.py — multi-panel figure layout engine (180-mm manuscript text width).
 
 Rules
   · Canvas width 180 mm; row gap 3 mm; 4.5-mm label band above each panel.

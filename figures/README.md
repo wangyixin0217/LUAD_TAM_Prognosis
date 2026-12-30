@@ -2,8 +2,8 @@
 
 The R scripts in `R/` write **panel-level** vector PDFs to `results/figures/`. This folder contains
 the Python scripts that assemble 29 of the 32 submission figures (Figures 1–4 and 6–9; Figures
-S1–S20; Figure S9b) at the 180-mm text width used in the manuscript (Cancers/MDPI A4 layout:
-1.5 cm side margins). Three figures are generated directly in R and are **not** assembled here:
+S1–S20; Figure S9b) at the 180-mm text width used for the manuscript figures (A4 layout with
+1.5-cm side margins). Three figures are generated directly in R and are **not** assembled here:
 Figure 5 (`R/119_figure5_viper.R`), Figure S3b (`R/116_locked_icb_figure.R`) and Figure S21
 (`R/118_full_p8_ko_figure.R`). Those scripts write their final PDF/PNG files to `results/figures/`.
 
